@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 {{ template "head.tpl.html" . }}
 
@@ -21,15 +21,15 @@
 <main class="mt-10 grow flex justify-center w-full" id="leaderboard-page">
     <div class="flex flex-col grow mt-10 max-available">
         <div class="flex items-center justify-start" style="margin-bottom: 0.5rem">
-            <h1 class="h1 inline-block">Leaderboard</h1>
+            <h1 class="h1 inline-block">Classificação</h1>
             {{ if .IntervalLabel }}
             <span class="text-muted text-xl inline-block ml-1">&nbsp;({{ .IntervalLabel }})</span>
             {{ end }}
         </div>
 
         <p class="block text-sm text-foreground w-full lg:w-3/4 mb-8">
-            Wakapi's leaderboard shows a ranking of the most active users on this server, given they opted in to get listed on the public leaderboard. Statistics are updated at least every 12 hours and are based on the users' total coding time in a pre-defined interval.
-            To participate, log in, go to <a class="link" href="settings#permissions">Settings 🠒 Permissions</a> and enable leaderboards.
+            A classificação do Wakapi mostra um ranking dos usuários mais ativos neste servidor que optaram por participar da lista pública. As estatísticas são atualizadas a cada 12 horas com base no tempo total de programação em um intervalo predefinido.
+            Para participar, faça login, acesse <a class="link" href="settings#permissions">Configurações 🠒 Permissões</a> e ative a classificação.
         </p>
 
         <ul class="flex space-x-4 mb-4 text-muted">
@@ -37,7 +37,7 @@
                 <a href="leaderboard">Total</a>
             </li>
             <li class="font-semibold text-xl {{ if eq .By "language" }} text-foreground {{ else }} hover:text-secondary {{ end }}">
-                <a href="leaderboard?by=language">By Language</a>
+                <a href="leaderboard?by=language">Por Linguagem</a>
             </li>
         </ul>
 
@@ -87,11 +87,11 @@
                 </li>
                 {{ end }}
             </ol>
-            <p class="text-sm pt-8">Last Updated: {{ .LastUpdate | datetimetz }}</p>
+            <p class="text-sm pt-8">Última atualização: {{ .LastUpdate | datetimetz }}</p>
             {{ else }}
             <p>
                 <span class="iconify inline text-white text-base" data-icon="twemoji:frowning-face"></span>&nbsp;
-                The leaderboard is currently empty ...
+                A classificação está vazia no momento...
             </p>
             {{ end }}
 

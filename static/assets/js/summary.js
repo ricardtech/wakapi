@@ -126,7 +126,7 @@ function draw(subselection) {
                     xAxes: {
                         title: {
                             display: true,
-                            text: 'Duration (hh:mm:ss)',
+                            text: 'Duração (hh:mm:ss)',
                         },
                         ticks: {
                             callback: (label) => label.toString().toHHMMSS(),
@@ -368,7 +368,7 @@ function draw(subselection) {
                     xAxes: {
                         title: {
                             display: true,
-                            text: 'Duration (hh:mm:ss)',
+                            text: 'Duração (hh:mm:ss)',
                         },
                         ticks: {
                             callback: (label) => label.toString().toHHMMSS(),
@@ -418,7 +418,7 @@ function draw(subselection) {
                     xAxes: {
                         title: {
                             display: true,
-                            text: 'Duration (hh:mm:ss)',
+                            text: 'Duração (hh:mm:ss)',
                         },
                         ticks: {
                             callback: (label) => label.toString().toHHMMSS(),
@@ -440,7 +440,7 @@ function draw(subselection) {
         ? new Chart(categoriesCanvas.getContext('2d'), {
             type: "bar",
             data: {
-                labels: ['Categories'],
+                labels: ['Categorias'],
                 datasets: wakapiData.categories
                     .slice(0, Math.min(showTopN[8], wakapiData.categories.length))
                     .map((p, i) => ({
@@ -456,7 +456,7 @@ function draw(subselection) {
                     xAxes: {
                         title: {
                             display: true,
-                            text: 'Duration (hh:mm:ss)',
+                            text: 'Duração (hh:mm:ss)',
                         },
                         ticks: {
                             callback: (label) => label.toString().toHHMMSS(),
@@ -508,7 +508,7 @@ function draw(subselection) {
                         stacked: true,
                         title: {
                             display: true,
-                            text: 'Duration (hh:mm:ss)'
+                            text: 'Duração (hh:mm:ss)'
                         },
                         ticks: {
                             callback: value => value.toString().toHHMMSS()
@@ -588,14 +588,14 @@ function draw(subselection) {
                         },
                         title: {
                             display: true,
-                            text: 'Time'
+                            text: 'Horário'
                         }
                     },
                     y: {
                         stacked: true,
                         title: {
                             display: true,
-                            text: 'Projects'
+                            text: 'Projetos'
                         }
                     }
                 },

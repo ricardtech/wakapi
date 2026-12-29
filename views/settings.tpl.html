@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 {{ template "head.tpl.html" . }}
 <script src="assets/js/timezones.js"></script>
@@ -35,31 +35,31 @@
 
 <main class="mt-10 grow flex justify-center w-full" v-scope @vue:mounted="mounted" id="settings-page">
     <div class="flex flex-col grow mt-10 max-w-full">
-        <h1 class="font-semibold text-3xl text-primary m-0 mb-4">Settings</h1>
+        <h1 class="font-semibold text-3xl text-primary m-0 mb-4">Configurações</h1>
 
         <ul class="flex gap-x-4 mb-16 text-muted flex-wrap sm:flex-nowrap">
             <li class="font-semibold text-2xl" v-bind:class="{ 'text-foreground': isActive('account'), 'hover:text-secondary': !isActive('account') }">
-                <a href="settings#account" @click="updateTab">Account</a>
+                <a href="settings#account" @click="updateTab">Conta</a>
             </li>
             <li class="font-semibold text-2xl" v-bind:class="{ 'text-foreground': isActive('data'), 'hover:text-secondary': !isActive('data') }">
-                <a href="settings#data" @click="updateTab">Data</a>
+                <a href="settings#data" @click="updateTab">Dados</a>
             </li>
             <li class="font-semibold text-2xl" v-bind:class="{ 'text-foreground': isActive('permissions'), 'hover:text-secondary': !isActive('permissions') }">
-                <a href="settings#permissions" @click="updateTab">Permissions</a>
+                <a href="settings#permissions" @click="updateTab">Permissões</a>
             </li>
             <li class="font-semibold text-2xl" v-bind:class="{ 'text-foreground': isActive('integrations'), 'hover:text-secondary': !isActive('integrations') }">
-                <a href="settings#integrations" @click="updateTab">Integrations</a>
+                <a href="settings#integrations" @click="updateTab">Integrações</a>
             </li>
             {{ if .SubscriptionsEnabled }}
             <li class="font-semibold text-2xl" v-bind:class="{ 'text-foreground': isActive('subscription'), 'hover:text-secondary': !isActive('subscription') }">
-                <a href="settings#subscription" @click="updateTab">Subscription</a>
+                <a href="settings#subscription" @click="updateTab">Assinatura</a>
             </li>
             {{ end }}
             <li class="font-semibold text-2xl" v-bind:class="{ 'text-foreground': isActive('api_keys'), 'hover:text-secondary': !isActive('api_keys') }">
-                <a href="settings#api_keys" @click="updateTab">API Keys</a>
+                <a href="settings#api_keys" @click="updateTab">Chaves de API</a>
             </li>
             <li class="font-semibold text-2xl" v-bind:class="{ 'text-foreground': isActive('danger_zone'), 'hover:text-secondary': !isActive('danger_zone') }">
-                <a href="settings#danger_zone" @click="updateTab">Danger Zone</a>
+                <a href="settings#danger_zone" @click="updateTab">Zona de Perigo</a>
             </li>
         </ul>
 
@@ -307,7 +307,7 @@
                                     </option>
                                 </select>
                             </div>
-                            <button type="submit" class="btn-primary h-min">Save</button>
+                            <button type="submit" class="btn-primary h-min">Salvar</button>
                         </div>
                     </div>
                 </div>
@@ -328,7 +328,7 @@
                     <div class="w-full md:w-2/3 inline-block">
                         {{ if .Aliases }}
                         <div class="mb-8">
-                            <h3 class="inline-block font-semibold text-foreground">Rules</h3>
+                            <h3 class="inline-block font-semibold text-foreground">Regras</h3>
                             {{ range $i, $alias := .Aliases }}
                             <div class="flex items-center">
                                 <div class="text-foreground border-1 w-full inline-block my-1 py-1 text-align text-sm"
@@ -357,7 +357,7 @@
                         {{end}}
 
                         <form action="" method="post" class="mb-2">
-                            <h3 class="inline-block font-semibold text-foreground">Add Rule</h3>
+                            <h3 class="inline-block font-semibold text-foreground">Adicionar Regra</h3>
 
                             <input type="hidden" name="action" value="add_alias">
                             <div class="flex items-center mt-2 w-full text-secondary text-sm">
@@ -403,7 +403,7 @@
                     <div class="w-full md:w-2/3 inline-block">
                         {{ if .Labels }}
                         <div class="mb-8">
-                            <h3 class="inline-block font-semibold text-foreground">Your labels</h3>
+                            <h3 class="inline-block font-semibold text-foreground">Suas etiquetas</h3>
                             {{ range $i, $label := .Labels }}
                             <div class="flex items-center">
                                 <div class="text-secondary border-1 w-full border-accent inline-block my-1 py-1 text-align text-sm"
@@ -445,7 +445,7 @@
                         {{end}}
 
                         {{ if .Projects }}
-                        <h3 class="inline-block font-semibold text-foreground">Bulk association</h3>
+                        <h3 class="inline-block font-semibold text-foreground">Associação em massa</h3>
                         <p class="text-sm text-muted">Associate a label with multiple projects</p>
                         <form action="" method="post">
                             <input type="hidden" name="action" value="add_label">
@@ -484,7 +484,7 @@
                     <div class="w-full md:w-2/3 inline-block">
                         {{ if .LanguageMappings }}
                         <div class="mb-8">
-                            <h3 class="inline-block font-semibold text-foreground">Rules</h3>
+                            <h3 class="inline-block font-semibold text-foreground">Regras</h3>
                             {{ range $i, $mapping := .LanguageMappings }}
                             <div class="flex items-center mb-2">
                                 <div class="text-foreground border-1 w-full inline-block my-1 py-1 text-align text-sm">
@@ -504,7 +504,7 @@
                         {{end}}
 
                         <form action="" method="post">
-                            <h3 class="inline-block font-semibold text-foreground">Add Rule</h3>
+                            <h3 class="inline-block font-semibold text-foreground">Adicionar Regra</h3>
 
                             <input type="hidden" name="action" value="add_mapping">
                             <div class="flex items-center w-full text-secondary text-sm">
@@ -551,7 +551,7 @@
                                     <span class="text-muted text-sm">(min. 1 min, max. 60 min)</span>
                                 </div>
                             </div>
-                            <button type="submit" class="btn-primary h-min">Save</button>
+                            <button type="submit" class="btn-primary h-min">Salvar</button>
                         </div>
                     </div>
                 </div>
@@ -850,7 +850,7 @@
                     <div class="w-full md:w-1/2 mb-4 md:mb-0 inline-block">
                         <label class="font-semibold text-foreground text-lg" for="select-timezone">Badges</label>
                         <span class="block text-sm text-muted">
-                            This integration with allows to generate badges for README pages or forums. To enable this feature, you need to grant public, unauthorized access to the respective endpoints. See <a class="link" href="settings#permissions">Permissions</a>. Adapt the URL's <i>label</i> and <i>color</i> parameters for customized badges.<br><br>
+                            This integration with allows to generate badges for README pages or forums. To enable this feature, you need to grant public, unauthorized access to the respective endpoints. See <a class="link" href="settings#permissions">Permissões</a>. Adapt the URL's <i>label</i> and <i>color</i> parameters for customized badges.<br><br>
                             In addition, there is an endpoint compatible with <a class="link" href="https://shields.io" target="_blank" rel="noreferrer noopener">Shields.IO</a> to allow for even more customization (e.g. different <a class="link" href="https://shields.io/#styles" target="_blank" rel="noreferrer noopener">styles</a>). Only available on public instances, not on localhost.
                         </span>
                     </div>
@@ -907,7 +907,7 @@
                     <div class="w-full md:w-1/2 mb-4 md:mb-0 inline-block">
                         <label class="font-semibold text-foreground text-lg" for="select-timezone">GitHub Readme Stats</label>
                         <span class="block text-sm text-muted">
-                            Wakapi intregrates with <a class="link" href="https://github.com/anuraghazra/github-readme-stats#wakatime-week-stats" target="_blank" rel="noreferrer noopener">GitHub Readme Stats</a> to generate fancy cards for you. To enable this feature, you need to grant public, unauthorized access to the respective endpoints. See <a class="link" href="settings#permissions">Permissions</a>.<br><br>
+                            Wakapi intregrates with <a class="link" href="https://github.com/anuraghazra/github-readme-stats#wakatime-week-stats" target="_blank" rel="noreferrer noopener">GitHub Readme Stats</a> to generate fancy cards for you. To enable this feature, you need to grant public, unauthorized access to the respective endpoints. See <a class="link" href="settings#permissions">Permissões</a>.<br><br>
                             Share data for >= 7 days → weekly summary card<br>
                             Share data for >= 366 days → yearly summary card<br>
                             Share all data (-1) → all-time summary card<br><br>
@@ -933,7 +933,7 @@
                                 <input class="input-default w-full text-sm" type="url" id="readme_stats_base_url" name="readme_stats_base_url" placeholder="https://github-readme-stats.vercel.app" value="{{ .User.ReadmeStatsBaseUrl }}">
                             </div>
                             <div class="flex justify-end mt-4">
-                                <button type="submit" class="btn-primary h-min py-2">Save</button>
+                                <button type="submit" class="btn-primary h-min py-2">Salvar</button>
                             </div>
                         </form>
                         {{ end }}

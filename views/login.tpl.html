@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 {{ template "head.tpl.html" . }}
 
@@ -23,25 +23,25 @@
             <div class="mb-4">
                 <input class="input-default"
                        type="text" id="username" autocomplete="username"
-                       name="username" placeholder="Username" minlength="1" required autofocus>
+                       name="username" placeholder="Usuário" minlength="1" required autofocus>
             </div>
             <div class="mb-4">
                 <input class="input-default"
                        type="password" id="password" autocomplete="current-password"
-                       name="password" placeholder="Password" minlength="6" required>
+                       name="password" placeholder="Senha" minlength="6" required>
             </div>
             <div class="flex justify-between items-center">
                 <a href="reset-password" class="text-muted text-sm">
-                    Forgot password?
+                    Esqueceu a senha?
                 </a>
                 <div class="flex space-x-2">
                     {{ if .AllowSignup }}
                     <a href="signup">
-                        <button type="button" class="btn-default">Sign up</button>
+                        <button type="button" class="btn-default">Criar conta</button>
                     </a>
                     {{ else }}
                     <a title="The administrator of this instance has disabled sign up.">
-                        <button type="button" class="btn-disabled" disabled> Sign up </button>
+                        <button type="button" class="btn-disabled" disabled> Criar conta </button>
                     </a>
                     {{ end }}
                     <button type="submit" class="btn-primary">Log in</button>

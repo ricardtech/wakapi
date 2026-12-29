@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 {{ template "head.tpl.html" . }}
 
@@ -11,18 +11,18 @@
 
 <main class="mt-10 grow flex justify-center w-full" id="projects-page">
     <div class="flex flex-col grow mt-10 max-available">
-        <h1 class="h1" style="margin-bottom: 0.5rem">Your Projects</h1>
+        <h1 class="h1" style="margin-bottom: 0.5rem">Seus Projetos</h1>
 
         <p class="block text-sm text-foreground mb-8">
-            This is an overview of all your projects, ordered by recent activity. Color intensity indicates the overall activity on that project, that is, project that had been worked on more have stronger colors. Click a project to view project-specific statistics. Please note that this view is cached and thus might not be perfectly up-to-date.
+            Esta é uma visão geral de todos os seus projetos, ordenados por atividade recente. A intensidade da cor indica a atividade total em cada projeto. Clique em um projeto para ver estatísticas específicas. Observe que esta visualização usa cache e pode não estar totalmente atualizada em tempo real.
         </p>
 
         <form method="GET" action="projects" class="mb-4">
             <div class="flex items-center space-x-2">
-                <input type="text" name="q" value="{{ .Query }}" placeholder="Search projects..." aria-label="Search projects" class="input-default text-sm max-w-sm">
-                <button type="submit" class="btn-primary">Search</button>
+                <input type="text" name="q" value="{{ .Query }}" placeholder="Buscar projetos..." aria-label="Buscar projetos" class="input-default text-sm max-w-sm">
+                <button type="submit" class="btn-primary">Buscar</button>
                 {{ if .Query }}
-                <a href="projects" class="btn-default">Clear</a>
+                <a href="projects" class="btn-default">Limpar</a>
                 {{ end }}
             </div>
         </form>
@@ -49,13 +49,13 @@
         {{ if .Query }}
         <p class="text-sm text-foreground">No projects matching "{{ .Query }}" found.</p>
         {{ else }}
-        <p class="text-sm text-foreground">No project data available, yet... Go start coding! 🤓</p>
+        <p class="text-sm text-foreground">Nenhum dado de projeto disponível ainda... Comece a programar! 🤓</p>
         {{ end }}
         {{ end }}
 
         <div class="mt-16 flex justify-center">
-            <a class="bg-focused hover:bg-card text-small text-foreground py-2 px-4 rounded-l-full mr-px text-center text-sm {{ if le .PageParams.Page 1 }}disabled{{ end }}" style="width: 90px" href="projects?page={{ add .PageParams.Page -1 }}{{ if .Query }}&q={{ .Query | urlquery }}{{ end }}">Previous</a>
-            <a class="bg-focused hover:bg-card text-small text-foreground py-2 px-4 rounded-r-full ml-px text-center text-sm {{ if lt (len .Projects) .PageParams.PageSize }}disabled{{ end }}" style="width: 90px" href="projects?page={{ add .PageParams.Page 1 }}{{ if .Query }}&q={{ .Query | urlquery }}{{ end }}">Next</a>
+            <a class="bg-focused hover:bg-card text-small text-foreground py-2 px-4 rounded-l-full mr-px text-center text-sm {{ if le .PageParams.Page 1 }}disabled{{ end }}" style="width: 90px" href="projects?page={{ add .PageParams.Page -1 }}{{ if .Query }}&q={{ .Query | urlquery }}{{ end }}">Anterior</a>
+            <a class="bg-focused hover:bg-card text-small text-foreground py-2 px-4 rounded-r-full ml-px text-center text-sm {{ if lt (len .Projects) .PageParams.PageSize }}disabled{{ end }}" style="width: 90px" href="projects?page={{ add .PageParams.Page 1 }}{{ if .Query }}&q={{ .Query | urlquery }}{{ end }}">Próxima</a>
         </div>
     </div>
 </main>

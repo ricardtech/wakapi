@@ -6,7 +6,7 @@ function EntityFilter({type, options, selection}) {
         options: options,
         selection: selection,
         display() {
-            return this.type.capitalize()
+            const map = { project: 'Projeto', language: 'Linguagem', machine: 'Máquina', label: 'Etiqueta', category: 'Categoria' }; return map[this.type] || this.type.capitalize()
         },
         onSelectionUpdated(e) {
             this.selection = e.target.value == 'null' ? null : e.target.value

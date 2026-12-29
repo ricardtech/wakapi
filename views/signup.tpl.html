@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 {{ template "head.tpl.html" . }}
 
@@ -23,7 +23,7 @@
 <main class="mt-10 grow flex justify-center w-full" id="signup-page">
     <div class="grow max-w-lg mt-10">
         <div class="mb-8">
-            <h1 class="h1">Sign up to Wakapi</h1>
+            <h1 class="h1">Criar conta to Wakapi</h1>
             <p class="text-secondary">
                 Welcome to Wakapi! Your first step is to create an account.
                 Afterwards, make sure to set up the <a href="https://wakatime.com" target="_blank" rel="noopener noreferrer" class="text-foreground hover:text-secondary">WakaTime</a> client tools.
@@ -119,7 +119,7 @@
                     {{ if $.OidcProviderIcon $provider.Name }}
                     <span class="iconify inline text-white text-base" data-icon="{{ ($.OidcProviderIcon $provider.Name) | urlSafe }}"></span>
                     {{ end }}
-                    Sign up {{ $provider.DisplayName }}
+                    Criar conta {{ $provider.DisplayName }}
                 </button>
             </a>
             {{ end }}
