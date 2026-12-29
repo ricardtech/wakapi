@@ -1,7 +1,7 @@
 {{ if .Error }}
 <div class="flex justify-center w-full">
     <div class="p-4 font-semibold text-white text-sm bg-red-500 rounded mt-16 shadow grow max-w-lg">
-        Error: {{ .Messages.Error | capitalize }}
+        Erro: {{ .Messages.Error | capitalize }}
     </div>
 </div>
 {{ else if .Success }}
@@ -13,7 +13,7 @@
 {{ else if .Warning }}
     <div class="flex justify-center w-full">
         <div class="newsbox newsbox-warning mt-16 shadow grow max-w-lg font-semibold text-sm">
-            Warning: {{ .Messages.Warning | capitalize }}
+            Aviso: {{ .Messages.Warning | capitalize }}
         </div>
     </div>
 {{ end }}

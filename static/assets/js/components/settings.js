@@ -19,17 +19,17 @@ PetiteVue.createApp({
         return this.activeTab === tab;
     },
     confirmChangeUsername() {
-        if (confirm("Are you sure? This cannot be undone.")) {
+        if (confirm("Tem certeza? Isso não pode ser desfeito.")) {
             document.querySelector("#form-change-username").submit();
         }
     },
     confirmRegenerate() {
-        if (confirm("Are you sure?")) {
+        if (confirm("Tem certeza?")) {
             document.querySelector("#form-regenerate-summaries").submit();
         }
     },
     confirmWakatimeImport() {
-        if (confirm("Are you sure? The import can not be undone.")) {
+        if (confirm("Tem certeza? A importação não pode ser desfeita.")) {
             // weird hack to sync the "legacy importer" form field from the wakatime connection form to the (invisible) import form
             // the checkbox only exists in the legacy (api key) connection form, i.e. not for oauth-connected users
             const legacyImporterCheckbox = document.getElementById("use_legacy_importer_tmp")
@@ -38,12 +38,12 @@ PetiteVue.createApp({
         }
     },
     confirmClearData() {
-        if (confirm("Are you sure? This can not be undone!")) {
+        if (confirm("Tem certeza? Isso não pode ser desfeito!")) {
             document.querySelector("#form-clear-data").submit();
         }
     },
     confirmDeleteAccount() {
-        if (confirm("Are you sure? This can not be undone!")) {
+        if (confirm("Tem certeza? Isso não pode ser desfeito!")) {
             document.querySelector("#form-delete-user").submit();
         }
     },
@@ -66,7 +66,7 @@ PetiteVue.createApp({
             })
             .catch((error) => {
                 console.error(error);
-                alert(`Error: ${error.message}`);
+                alert(`Erro: ${error.message}`);
             });
     },
     mounted() {

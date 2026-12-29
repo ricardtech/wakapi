@@ -82,7 +82,7 @@ function draw(subselection) {
                         : [val, lbl]
                     return ` ${d[1]}: ${d[0].toString().toHHMMSS()}`
                 },
-                title: () => 'Total Time',
+                title: () => 'Tempo Total',
                 footer: () => key === 'projects' ? 'Click for details' : null
             }
         }
@@ -501,7 +501,7 @@ function draw(subselection) {
                         stacked: true,
                         title: {
                             display: true,
-                            text: 'Date'
+                            text: 'Data'
                         }
                     },
                     y: {

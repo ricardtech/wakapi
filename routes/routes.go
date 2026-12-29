@@ -87,33 +87,33 @@ func DefaultTemplateFuncs() template.FuncMap {
 
 func typeName(t uint8) string {
 	if t == models.SummaryProject {
-		return "project"
+		return "projeto"
 	}
 	if t == models.SummaryLanguage {
-		return "language"
+		return "linguagem"
 	}
 	if t == models.SummaryEditor {
 		return "editor"
 	}
 	if t == models.SummaryOS {
-		return "operating system"
+		return "sistema operacional"
 	}
 	if t == models.SummaryMachine {
-		return "machine"
+		return "máquina"
 	}
 	if t == models.SummaryLabel {
-		return "label"
+		return "etiqueta"
 	}
 	if t == models.SummaryBranch {
 		return "branch"
 	}
 	if t == models.SummaryEntity {
-		return "entity"
+		return "entidade"
 	}
 	if t == models.SummaryCategory {
-		return "category"
+		return "categoria"
 	}
-	return "unknown"
+	return "desconhecido"
 }
 
 func loadTemplates() {

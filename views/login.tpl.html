@@ -14,12 +14,12 @@
 <main class="mt-10 grow flex justify-center w-full">
     <div class="grow max-w-lg mt-10">
         <div class="mb-8">
-            <h1 class="h1">Welcome!</h1>
-            <span class="text-secondary">Log in to continue using Wakapi. First time? Check out the <a href="setup" class="text-foreground hover:text-secondary">setup instructions</a>.</span>
+            <h1 class="h1">Bem-vindo!</h1>
+            <span class="text-secondary">Faça login para continuar usando o Wakapi. Primeira vez? Confira as <a href="setup" class="text-foreground hover:text-secondary">instruções de configuração</a>.</span>
         </div>
         {{ if not .DisableLocalAuth }}
         <form action="login" method="post" class="mb-8">
-            <div class="font-semibold mb-2 text-secondary">Local Sign-On</div>
+            <div class="font-semibold mb-2 text-secondary">Acesso Local</div>
             <div class="mb-4">
                 <input class="input-default"
                        type="text" id="username" autocomplete="username"
@@ -40,11 +40,11 @@
                         <button type="button" class="btn-default">Criar conta</button>
                     </a>
                     {{ else }}
-                    <a title="The administrator of this instance has disabled sign up.">
+                    <a title="O administrador desta instância desativou novos cadastros.">
                         <button type="button" class="btn-disabled" disabled> Criar conta </button>
                     </a>
                     {{ end }}
-                    <button type="submit" class="btn-primary">Log in</button>
+                    <button type="submit" class="btn-primary">Entrar</button>
                 </div>
             </div>
         </form>
@@ -52,12 +52,12 @@
 
         {{ if not .DisableWebAuthn }}
         <div class="mb-8">
-            <div class="font-semibold mb-2 text-secondary">WebAuthn Login</div>
+            <div class="font-semibold mb-2 text-secondary">Login com WebAuthn</div>
             <form action="webauthn/login" method="post" class="mb-2">
                 <input type="hidden" name="assertion_json" id="webauthn_assertion_json">
                 <button type="button" class="btn-default w-full flex items-center justify-center" id="webauthn_login">
                     <span class="iconify inline text-white text-base mr-1" data-icon="bi:key-fill"></span>
-                    Login with passkey
+                    Entrar com chave de acesso (passkey)
                 </button>
             </form>
         </div>
@@ -65,14 +65,14 @@
 
         {{ if len .OidcProviders }}
         <div>
-            <div class="font-semibold mb-2 text-secondary">Single Sign-On</div>
+            <div class="font-semibold mb-2 text-secondary">Login Único (SSO)</div>
             {{ range $provider := .OidcProviders }}
             <a href="oidc/{{ $provider.Name | lower }}/login" class="block mb-2">
                 <button type="button" class="btn-default w-full flex items-center gap-2 justify-center">
                     {{ if $.OidcProviderIcon $provider.Name }}
                     <span class="iconify inline text-white text-base" data-icon="{{ ($.OidcProviderIcon $provider.Name) | urlSafe }}"></span>
                     {{ end }}
-                    Login with {{ $provider.DisplayName }}
+                    Entrar com {{ $provider.DisplayName }}
                 </button>
             </a>
             {{ end }}

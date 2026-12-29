@@ -220,7 +220,7 @@ func (h *SettingsHandler) GetWebAuthnOptions(w http.ResponseWriter, r *http.Requ
 func (h *SettingsHandler) GetWakatimeOauthCallback(w http.ResponseWriter, r *http.Request) {
 	oauthConfig := h.getWakatimeOauthConfig()
 	if oauthConfig == nil {
-		routeutils.SetError(r, w, "WakaTime OAuth is not configured on this server")
+		routeutils.SetError(r, w, "OAuth do WakaTime não está configurado neste servidor")
 		http.Redirect(w, r, h.config.Server.BasePath+"/settings", http.StatusFound)
 		return
 	}
@@ -230,7 +230,7 @@ func (h *SettingsHandler) GetWakatimeOauthCallback(w http.ResponseWriter, r *htt
 	// check whether authorization failed on wakatime's end (e.g. user denied access)
 	if errParam := r.URL.Query().Get("error"); errParam != "" {
 		conf.Log().Request(r).Warn("wakatime oauth callback returned error", "error", errParam)
-		routeutils.SetError(r, w, "connection to WakaTime failed or was denied")
+		routeutils.SetError(r, w, "a conexão com o WakaTime falhou ou foi negada")
 		http.Redirect(w, r, h.config.Server.BasePath+"/settings", http.StatusFound)
 		return
 	}
@@ -249,14 +249,14 @@ func (h *SettingsHandler) GetWakatimeOauthCallback(w http.ResponseWriter, r *htt
 
 	// only either the oauth-based (official WakaTime) or API key-based (custom instance) connection may be active
 	if user.WakatimeApiKey != "" {
-		routeutils.SetError(r, w, "cannot connect to WakaTime via OAuth while being connected to another instance via API key - please disconnect first")
+		routeutils.SetError(r, w, "não é possível conectar ao WakaTime via OAuth enquanto estiver conectado a outra instância via chave de API — desconecte primeiro")
 		http.Redirect(w, r, h.config.Server.BasePath+"/settings", http.StatusFound)
 		return
 	}
 
 	code := r.URL.Query().Get("code")
 	if code == "" {
-		routeutils.SetError(r, w, "no authorization code provided by WakaTime")
+		routeutils.SetError(r, w, "nenhum código de autorização fornecido pelo WakaTime")
 		http.Redirect(w, r, h.config.Server.BasePath+"/settings", http.StatusFound)
 		return
 	}
@@ -266,7 +266,7 @@ func (h *SettingsHandler) GetWakatimeOauthCallback(w http.ResponseWriter, r *htt
 	token, err := oauthConfig.Exchange(r.Context(), code) // opaque strings, no jwts
 	if err != nil {
 		conf.Log().Request(r).Error("failed to exchange wakatime oauth authorization code for access token", "error", err)
-		routeutils.SetError(r, w, "failed to exchange authorization code for access token")
+		routeutils.SetError(r, w, "falha ao trocar o código de autorização pelo token de acesso")
 		http.Redirect(w, r, h.config.Server.BasePath+"/settings", http.StatusFound)
 		return
 	}
@@ -279,7 +279,7 @@ func (h *SettingsHandler) GetWakatimeOauthCallback(w http.ResponseWriter, r *htt
 	}
 
 	slog.Info("connected user to wakatime via oauth 2", "userID", user.ID)
-	routeutils.SetSuccess(r, w, "Successfully connected your WakaTime account")
+	routeutils.SetSuccess(r, w, "Conta do WakaTime conectada com sucesso")
 	http.Redirect(w, r, h.config.Server.BasePath+"/settings", http.StatusFound)
 }
 
@@ -354,18 +354,18 @@ func (h *SettingsHandler) actionUpdateUser(w http.ResponseWriter, r *http.Reques
 
 	var payload models.UserDataUpdate
 	if err := r.ParseForm(); err != nil {
-		return actionResult{http.StatusBadRequest, "", "missing parameters", nil}
+		return actionResult{http.StatusBadRequest, "", "parâmetros ausentes", nil}
 	}
 	if err := credentialsDecoder.Decode(&payload, r.PostForm); err != nil {
-		return actionResult{http.StatusBadRequest, "", "missing parameters", nil}
+		return actionResult{http.StatusBadRequest, "", "parâmetros ausentes", nil}
 	}
 
 	if !payload.IsValid() {
-		return actionResult{http.StatusBadRequest, "", "invalid parameters - perhaps invalid e-mail address?", nil}
+		return actionResult{http.StatusBadRequest, "", "parâmetros inválidos — talvez o e-mail seja inválido?", nil}
 	}
 
 	if payload.Email == "" && user.HasActiveSubscription() {
-		return actionResult{http.StatusBadRequest, "", "cannot unset email while subscription is active", nil}
+		return actionResult{http.StatusBadRequest, "", "não é possível remover o e-mail enquanto a assinatura estiver ativa", nil}
 	}
 
 	oldLoc := condition.Ternary(user.Location == "", "Local", user.Location)
@@ -380,14 +380,14 @@ func (h *SettingsHandler) actionUpdateUser(w http.ResponseWriter, r *http.Reques
 
 	if _, err := h.userSrvc.Update(user); err != nil {
 		if strings.Contains(err.Error(), "email address already in use") {
-			return actionResult{http.StatusBadRequest, "", "got invalid user data (email already taken?)", nil}
+			return actionResult{http.StatusBadRequest, "", "dados de usuário inválidos (e-mail já está em uso?)", nil}
 		}
 		return actionResult{http.StatusInternalServerError, "", conf.ErrInternalServerError, nil}
 	}
 
 	if tzChanged { // existing summaries are aligned to the old time zone's day boundaries, so they need to be regenerated
 		if !h.tryLockAggregation(user.ID) {
-			return actionResult{http.StatusOK, "user updated successfully, please regenerate your summaries manually", "", nil}
+			return actionResult{http.StatusOK, "usuário atualizado com sucesso, regenere seus resumos manualmente", "", nil}
 		}
 
 		go func(user *models.User, r *http.Request) {
@@ -397,10 +397,10 @@ func (h *SettingsHandler) actionUpdateUser(w http.ResponseWriter, r *http.Reques
 			}
 		}(user, r)
 
-		return actionResult{http.StatusAccepted, "user updated successfully, your summaries are being regenerated to match your new time zone - this may take up to a couple of minutes", "", nil}
+		return actionResult{http.StatusAccepted, "usuário atualizado com sucesso; seus resumos estão sendo regenerados para o novo fuso horário (pode levar alguns minutos)", "", nil}
 	}
 
-	return actionResult{http.StatusOK, "user updated successfully", "", nil}
+	return actionResult{http.StatusOK, "usuário atualizado com sucesso", "", nil}
 }
 
 func (h *SettingsHandler) actionChangePassword(w http.ResponseWriter, r *http.Request) actionResult {
@@ -411,23 +411,23 @@ func (h *SettingsHandler) actionChangePassword(w http.ResponseWriter, r *http.Re
 	user := middlewares.GetPrincipal(r)
 
 	if user.AuthType != "local" {
-		return actionResult{http.StatusBadRequest, "", "cannot reset password for non-local user", nil}
+		return actionResult{http.StatusBadRequest, "", "não é possível redefinir a senha para usuário não local", nil}
 	}
 
 	var credentials models.CredentialsReset
 	if err := r.ParseForm(); err != nil {
-		return actionResult{http.StatusBadRequest, "", "missing parameters", nil}
+		return actionResult{http.StatusBadRequest, "", "parâmetros ausentes", nil}
 	}
 	if err := credentialsDecoder.Decode(&credentials, r.PostForm); err != nil {
-		return actionResult{http.StatusBadRequest, "", "missing parameters", nil}
+		return actionResult{http.StatusBadRequest, "", "parâmetros ausentes", nil}
 	}
 
 	if !utils.ComparePassword(user.Password, credentials.PasswordOld, h.config.Security.PasswordSalt) {
-		return actionResult{http.StatusUnauthorized, "", "invalid credentials", nil}
+		return actionResult{http.StatusUnauthorized, "", "credenciais inválidas", nil}
 	}
 
 	if !credentials.IsValid() {
-		return actionResult{http.StatusBadRequest, "", "invalid parameters", nil}
+		return actionResult{http.StatusBadRequest, "", "parâmetros inválidos", nil}
 	}
 
 	user.Password = credentials.PasswordNew
@@ -441,7 +441,7 @@ func (h *SettingsHandler) actionChangePassword(w http.ResponseWriter, r *http.Re
 		return actionResult{http.StatusInternalServerError, "", conf.ErrInternalServerError, nil}
 	}
 
-	return actionResult{http.StatusOK, "password was updated successfully", "", nil}
+	return actionResult{http.StatusOK, "senha atualizada com sucesso", "", nil}
 }
 
 func (h *SettingsHandler) actionChangeUserId(w http.ResponseWriter, r *http.Request) actionResult {
@@ -453,10 +453,10 @@ func (h *SettingsHandler) actionChangeUserId(w http.ResponseWriter, r *http.Requ
 
 	newUserId := strings.TrimSpace(r.PostFormValue("new_userid"))
 	if !models.ValidateUsername(newUserId) || newUserId == user.ID {
-		return actionResult{http.StatusBadRequest, "", "invalid username", nil}
+		return actionResult{http.StatusBadRequest, "", "nome de usuário inválido", nil}
 	}
 	if existing, _ := h.userSrvc.GetUserById(newUserId); existing != nil {
-		return actionResult{http.StatusConflict, "", "already taken", nil}
+		return actionResult{http.StatusConflict, "", "já está em uso", nil}
 	}
 
 	if _, err := h.userSrvc.ChangeUserId(user, newUserId); err != nil {
@@ -466,10 +466,10 @@ func (h *SettingsHandler) actionChangeUserId(w http.ResponseWriter, r *http.Requ
 	oidcProviders := h.config.Security.ListOidcProviders()
 	if slices.Contains(oidcProviders, user.AuthType) {
 		// OIDC Users will remain authenticated, just return ok
-		return actionResult{http.StatusOK, fmt.Sprintf("Successfully changed your username to %s", newUserId), "", nil}
+		return actionResult{http.StatusOK, fmt.Sprintf("Nome de usuário alterado para %s com sucesso", newUserId), "", nil}
 	}
 
-	routeutils.SetSuccess(r, w, fmt.Sprintf("Successfully changed your username to %s, please log back in.", newUserId))
+	routeutils.SetSuccess(r, w, fmt.Sprintf("Nome de usuário alterado para %s com sucesso, faça login novamente.", newUserId))
 	http.SetCookie(w, h.config.GetClearCookie(models.AuthCookieKey))
 	http.Redirect(w, r, h.config.Server.BasePath, http.StatusFound)
 	return actionResult{-1, "", "", nil}
@@ -501,12 +501,12 @@ func (h *SettingsHandler) actionUpdateLeaderboard(w http.ResponseWriter, r *http
 	user.PublicLeaderboard, err = strconv.ParseBool(r.PostFormValue("enable_leaderboard"))
 
 	if err != nil {
-		return actionResult{http.StatusBadRequest, "", "invalid input", nil}
+		return actionResult{http.StatusBadRequest, "", "entrada inválida", nil}
 	}
 	if _, err := h.userSrvc.Update(user); err != nil {
-		return actionResult{http.StatusInternalServerError, "", "internal sever error", nil}
+		return actionResult{http.StatusInternalServerError, "", "erro interno do servidor", nil}
 	}
-	return actionResult{http.StatusOK, "settings updated", "", nil}
+	return actionResult{http.StatusOK, "configurações atualizadas", "", nil}
 }
 
 func (h *SettingsHandler) actionUpdateExcludeUnknownProjects(w http.ResponseWriter, r *http.Request) actionResult {
@@ -521,14 +521,14 @@ func (h *SettingsHandler) actionUpdateExcludeUnknownProjects(w http.ResponseWrit
 	user.ExcludeUnknownProjects, err = strconv.ParseBool(r.PostFormValue("exclude_unknown_projects"))
 
 	if err != nil {
-		return actionResult{http.StatusBadRequest, "", "invalid input", nil}
+		return actionResult{http.StatusBadRequest, "", "entrada inválida", nil}
 	}
 	if _, err := h.userSrvc.Update(user); err != nil {
-		return actionResult{http.StatusInternalServerError, "", "internal sever error", nil}
+		return actionResult{http.StatusInternalServerError, "", "erro interno do servidor", nil}
 	}
 
 	if !h.tryLockAggregation(user.ID) {
-		return actionResult{http.StatusConflict, "", "summary regeneration already in progress, please wait", nil}
+		return actionResult{http.StatusConflict, "", "regeneração de resumos já está em andamento, aguarde", nil}
 	}
 
 	go func(user *models.User, r *http.Request) {
@@ -538,7 +538,7 @@ func (h *SettingsHandler) actionUpdateExcludeUnknownProjects(w http.ResponseWrit
 		}
 	}(user, r)
 
-	return actionResult{http.StatusOK, "regenerating summaries, this might take a while", "", nil}
+	return actionResult{http.StatusOK, "regenerando resumos, isso pode levar um tempo", "", nil}
 }
 
 func (h *SettingsHandler) actionUpdateHeartbeatsTimeout(w http.ResponseWriter, r *http.Request) actionResult {
@@ -553,15 +553,15 @@ func (h *SettingsHandler) actionUpdateHeartbeatsTimeout(w http.ResponseWriter, r
 	val, err := strconv.ParseInt(r.PostFormValue("heartbeats_timeout"), 0, 0)
 	dur := time.Duration(val) * time.Minute
 	if err != nil || dur < models.MinHeartbeatsTimeout || dur > models.MaxHeartbeatsTimeout {
-		return actionResult{http.StatusBadRequest, "", "invalid input", nil}
+		return actionResult{http.StatusBadRequest, "", "entrada inválida", nil}
 	}
 	user.HeartbeatsTimeoutSec = int(dur.Seconds())
 
 	if _, err := h.userSrvc.Update(user); err != nil {
-		return actionResult{http.StatusInternalServerError, "", "internal sever error", nil}
+		return actionResult{http.StatusInternalServerError, "", "erro interno do servidor", nil}
 	}
 
-	return actionResult{http.StatusOK, "Done. To apply this change to already existing data, please regenerate your summaries.", "", nil}
+	return actionResult{http.StatusOK, "Concluído. Para aplicar esta alteração aos dados existentes, regenere seus resumos.", "", nil}
 }
 
 func (h *SettingsHandler) actionUpdateReadmeStatsBaseUrl(w http.ResponseWriter, r *http.Request) actionResult {
@@ -575,10 +575,10 @@ func (h *SettingsHandler) actionUpdateReadmeStatsBaseUrl(w http.ResponseWriter, 
 	user.ReadmeStatsBaseUrl = r.PostFormValue("readme_stats_base_url")
 
 	if _, err := h.userSrvc.Update(user); err != nil {
-		return actionResult{http.StatusInternalServerError, "", "internal sever error", nil}
+		return actionResult{http.StatusInternalServerError, "", "erro interno do servidor", nil}
 	}
 
-	return actionResult{http.StatusOK, "settings updated", "", nil}
+	return actionResult{http.StatusOK, "configurações atualizadas", "", nil}
 }
 
 func (h *SettingsHandler) actionUpdateSharing(w http.ResponseWriter, r *http.Request) actionResult {
@@ -601,14 +601,14 @@ func (h *SettingsHandler) actionUpdateSharing(w http.ResponseWriter, r *http.Req
 	user.ShareDataMaxDays, err = strconv.Atoi(r.PostFormValue("max_days"))
 
 	if err != nil {
-		return actionResult{http.StatusBadRequest, "", "invalid input", nil}
+		return actionResult{http.StatusBadRequest, "", "entrada inválida", nil}
 	}
 
 	if _, err := h.userSrvc.Update(user); err != nil {
-		return actionResult{http.StatusInternalServerError, "", "internal sever error", nil}
+		return actionResult{http.StatusInternalServerError, "", "erro interno do servidor", nil}
 	}
 
-	return actionResult{http.StatusOK, "settings updated", "", nil}
+	return actionResult{http.StatusOK, "configurações atualizadas", "", nil}
 }
 
 func (h *SettingsHandler) actionDeleteAlias(w http.ResponseWriter, r *http.Request) actionResult {
@@ -624,12 +624,12 @@ func (h *SettingsHandler) actionDeleteAlias(w http.ResponseWriter, r *http.Reque
 	}
 
 	if aliases, err := h.aliasSrvc.GetByUserAndKeyAndType(user.ID, aliasKey, uint8(aliasType)); err != nil {
-		return actionResult{http.StatusNotFound, "", "aliases not found", nil}
+		return actionResult{http.StatusNotFound, "", "apelidos não encontrados", nil}
 	} else if err := h.aliasSrvc.DeleteMulti(aliases); err != nil {
-		return actionResult{http.StatusInternalServerError, "", "could not delete aliases", nil}
+		return actionResult{http.StatusInternalServerError, "", "não foi possível excluir os apelidos", nil}
 	}
 
-	return actionResult{http.StatusOK, "aliases deleted successfully", "", nil}
+	return actionResult{http.StatusOK, "apelidos excluídos com sucesso", "", nil}
 }
 
 func (h *SettingsHandler) actionAddAlias(w http.ResponseWriter, r *http.Request) actionResult {
@@ -653,10 +653,10 @@ func (h *SettingsHandler) actionAddAlias(w http.ResponseWriter, r *http.Request)
 
 	if _, err := h.aliasSrvc.Create(alias); err != nil {
 		// TODO: distinguish between bad request, conflict and server error
-		return actionResult{http.StatusBadRequest, "", "invalid input", nil}
+		return actionResult{http.StatusBadRequest, "", "entrada inválida", nil}
 	}
 
-	return actionResult{http.StatusOK, "alias added successfully", "", nil}
+	return actionResult{http.StatusOK, "apelido adicionado com sucesso", "", nil}
 }
 
 func (h *SettingsHandler) actionAddLabel(w http.ResponseWriter, r *http.Request) actionResult {
@@ -686,7 +686,7 @@ func (h *SettingsHandler) actionAddLabel(w http.ResponseWriter, r *http.Request)
 			return actionResult{http.StatusBadRequest, "", msg, nil}
 		}
 	}
-	return actionResult{http.StatusOK, "label added to project successfully", "", nil}
+	return actionResult{http.StatusOK, "etiqueta adicionada ao projeto com sucesso", "", nil}
 }
 
 func (h *SettingsHandler) actionDeleteLabel(w http.ResponseWriter, r *http.Request) actionResult {
@@ -700,18 +700,18 @@ func (h *SettingsHandler) actionDeleteLabel(w http.ResponseWriter, r *http.Reque
 
 	labels, err := h.projectLabelSrvc.GetByUser(user.ID)
 	if err != nil {
-		return actionResult{http.StatusInternalServerError, "", "could not delete label", nil}
+		return actionResult{http.StatusInternalServerError, "", "não foi possível excluir a etiqueta", nil}
 	}
 
 	for _, l := range labels {
 		if l.Label == labelKey && l.ProjectKey == labelValue {
 			if err := h.projectLabelSrvc.Delete(l); err != nil {
-				return actionResult{http.StatusInternalServerError, "", "could not delete label", nil}
+				return actionResult{http.StatusInternalServerError, "", "não foi possível excluir a etiqueta", nil}
 			}
-			return actionResult{http.StatusOK, "label deleted successfully", "", nil}
+			return actionResult{http.StatusOK, "etiqueta excluída com sucesso", "", nil}
 		}
 	}
-	return actionResult{http.StatusNotFound, "", "label not found", nil}
+	return actionResult{http.StatusNotFound, "", "etiqueta não encontrada", nil}
 }
 
 func (h *SettingsHandler) actionDeleteLanguageMapping(w http.ResponseWriter, r *http.Request) actionResult {
@@ -722,21 +722,21 @@ func (h *SettingsHandler) actionDeleteLanguageMapping(w http.ResponseWriter, r *
 	user := middlewares.GetPrincipal(r)
 	id, err := strconv.Atoi(r.PostFormValue("mapping_id"))
 	if err != nil {
-		return actionResult{http.StatusInternalServerError, "", "could not delete mapping", nil}
+		return actionResult{http.StatusInternalServerError, "", "não foi possível excluir o mapeamento", nil}
 	}
 
 	mapping, err := h.languageMappingSrvc.GetById(uint(id))
 	if err != nil || mapping == nil {
-		return actionResult{http.StatusNotFound, "", "mapping not found", nil}
+		return actionResult{http.StatusNotFound, "", "mapeamento não encontrado", nil}
 	} else if mapping.UserID != user.ID {
-		return actionResult{http.StatusForbidden, "", "not allowed to delete mapping", nil}
+		return actionResult{http.StatusForbidden, "", "sem permissão para excluir o mapeamento", nil}
 	}
 
 	if err := h.languageMappingSrvc.Delete(mapping); err != nil {
-		return actionResult{http.StatusInternalServerError, "", "could not delete mapping", nil}
+		return actionResult{http.StatusInternalServerError, "", "não foi possível excluir o mapeamento", nil}
 	}
 
-	return actionResult{http.StatusOK, "mapping deleted successfully", "", nil}
+	return actionResult{http.StatusOK, "mapeamento excluído com sucesso", "", nil}
 }
 
 func (h *SettingsHandler) actionAddLanguageMapping(w http.ResponseWriter, r *http.Request) actionResult {
@@ -758,10 +758,10 @@ func (h *SettingsHandler) actionAddLanguageMapping(w http.ResponseWriter, r *htt
 	}
 
 	if _, err := h.languageMappingSrvc.Create(mapping); err != nil {
-		return actionResult{http.StatusConflict, "", "mapping already exists", nil}
+		return actionResult{http.StatusConflict, "", "mapeamento já existe", nil}
 	}
 
-	return actionResult{http.StatusOK, "mapping added successfully", "", nil}
+	return actionResult{http.StatusOK, "mapeamento adicionado com sucesso", "", nil}
 }
 
 func (h *SettingsHandler) actionSetWakatimeApiKey(w http.ResponseWriter, r *http.Request) actionResult {
@@ -778,12 +778,12 @@ func (h *SettingsHandler) actionSetWakatimeApiKey(w http.ResponseWriter, r *http
 
 	// only either the oauth-based (official WakaTime) or API key-based (custom instance) connection may be active
 	if apiKey != "" && user.WakatimeAccessToken != "" {
-		return actionResult{http.StatusConflict, "", "cannot connect via API key while being connected to WakaTime via OAuth - please disconnect first", nil}
+		return actionResult{http.StatusConflict, "", "não é possível conectar via chave de API enquanto estiver conectado ao WakaTime via OAuth — desconecte primeiro", nil}
 	}
 
 	// Healthcheck, if a new API key is set, i.e. the feature is activated
 	if (user.WakatimeApiKey == "" && apiKey != "") && (!h.validateWakatimeUrl(apiUrl) || !h.validateWakatimeKey(apiKey, apiUrl)) {
-		return actionResult{http.StatusBadRequest, "", "failed to connect to WakaTime, API key or endpoint URL invalid?", nil}
+		return actionResult{http.StatusBadRequest, "", "falha ao conectar ao WakaTime — chave de API ou URL inválida?", nil}
 	}
 
 	if _, err := h.userSrvc.SetWakatimeApiCredentials(user, apiKey, apiUrl); err != nil {
@@ -800,12 +800,12 @@ func (h *SettingsHandler) actionConnectWakatime(w http.ResponseWriter, r *http.R
 
 	oauthConfig := h.getWakatimeOauthConfig()
 	if oauthConfig == nil {
-		return actionResult{http.StatusForbidden, "", "WakaTime OAuth is not configured on this server", nil}
+		return actionResult{http.StatusForbidden, "", "OAuth do WakaTime não está configurado neste servidor", nil}
 	}
 
 	// only either the oauth-based (official WakaTime) or API key-based (custom instance) connection may be active
 	if user := middlewares.GetPrincipal(r); user.WakatimeApiKey != "" {
-		return actionResult{http.StatusConflict, "", "cannot connect to WakaTime via OAuth while being connected to another instance via API key - please disconnect first", nil}
+		return actionResult{http.StatusConflict, "", "não é possível conectar ao WakaTime via OAuth enquanto estiver conectado a outra instância via chave de API — desconecte primeiro", nil}
 	}
 
 	state := routeutils.SetNewWakatimeOauthState(r, w)
@@ -820,7 +820,7 @@ func (h *SettingsHandler) actionDisconnectWakatime(w http.ResponseWriter, r *htt
 
 	oauthConfig := h.getWakatimeOauthConfig()
 	if oauthConfig == nil {
-		return actionResult{http.StatusForbidden, "", "WakaTime OAuth is not configured on this server", nil}
+		return actionResult{http.StatusForbidden, "", "OAuth do WakaTime não está configurado neste servidor", nil}
 	}
 
 	user := middlewares.GetPrincipal(r)
@@ -1081,7 +1081,7 @@ func (h *SettingsHandler) actionRegenerateSummaries(w http.ResponseWriter, r *ht
 	user := middlewares.GetPrincipal(r)
 
 	if !h.tryLockAggregation(user.ID) {
-		return actionResult{http.StatusConflict, "", "summary regeneration already in progress, please wait", nil}
+		return actionResult{http.StatusConflict, "", "regeneração de resumos já está em andamento, aguarde", nil}
 	}
 
 	go func(user *models.User, r *http.Request) {
@@ -1143,7 +1143,7 @@ func (h *SettingsHandler) actionDeleteUser(w http.ResponseWriter, r *http.Reques
 		}
 	}(user, r)
 
-	routeutils.SetSuccess(r, w, "Your account will be deleted in a few minutes. Sorry to see you go.")
+	routeutils.SetSuccess(r, w, "Sua conta será excluída em alguns minutos. Sentimos vê-lo partir.")
 	http.SetCookie(w, h.config.GetClearCookie(models.AuthCookieKey))
 	http.Redirect(w, r, h.config.Server.BasePath, http.StatusFound)
 	return actionResult{-1, "", "", nil}

@@ -111,7 +111,7 @@ func (h *LoginHandler) GetIndex(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if h.config.Security.DisableLocalAuth && len(h.config.Security.OidcProviders) == 0 {
-		routeutils.SetError(r, w, "No authentication method is enabled or configured on this server.")
+		routeutils.SetError(r, w, "Nenhum método de autenticação está habilitado ou configurado neste servidor.")
 	}
 
 	templates[conf.LoginTemplate].Execute(w, h.buildViewModel(r, w, false))
@@ -213,7 +213,7 @@ func (h *LoginHandler) PostSignup(w http.ResponseWriter, r *http.Request) {
 
 	if !h.config.IsDev() && !h.config.Security.AllowSignup && (!h.config.Security.InviteCodes || signup.InviteCode == "") {
 		w.WriteHeader(http.StatusForbidden)
-		templates[conf.SignupTemplate].Execute(w, h.buildViewModel(r, w, h.config.Security.SignupCaptcha).WithError("registration is disabled on this server"))
+		templates[conf.SignupTemplate].Execute(w, h.buildViewModel(r, w, h.config.Security.SignupCaptcha).WithError("o cadastro está desativado neste servidor"))
 		return
 	}
 
@@ -269,7 +269,7 @@ func (h *LoginHandler) PostSignup(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		conf.Log().Request(r).Error("failed to create new user", "error", err)
-		templates[conf.SignupTemplate].Execute(w, h.buildViewModel(r, w, h.config.Security.SignupCaptcha).WithError("failed to create new user (username or e-mail already existing?)"))
+		templates[conf.SignupTemplate].Execute(w, h.buildViewModel(r, w, h.config.Security.SignupCaptcha).WithError("falha ao criar usuário (usuário ou e-mail já existente?)"))
 		return
 	}
 	if !created {
@@ -278,7 +278,7 @@ func (h *LoginHandler) PostSignup(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	routeutils.SetSuccess(r, w, "account created successfully")
+	routeutils.SetSuccess(r, w, "conta criada com sucesso")
 	http.Redirect(w, r, h.config.Server.BasePath, http.StatusFound)
 }
 
@@ -358,7 +358,7 @@ func (h *LoginHandler) PostSetPassword(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	routeutils.SetSuccess(r, w, "password updated successfully")
+	routeutils.SetSuccess(r, w, "senha atualizada com sucesso")
 	http.Redirect(w, r, fmt.Sprintf("%s/login", h.config.Server.BasePath), http.StatusFound)
 }
 
@@ -412,7 +412,7 @@ func (h *LoginHandler) PostResetPassword(w http.ResponseWriter, r *http.Request)
 		conf.Log().Request(r).Warn("password reset requested for unregistered address", "email", resetRequest.Email)
 	}
 
-	routeutils.SetSuccess(r, w, "an e-mail was sent to you in case your e-mail address was registered")
+	routeutils.SetSuccess(r, w, "um e-mail foi enviado caso o seu endereço esteja cadastrado")
 	http.Redirect(w, r, h.config.Server.BasePath, http.StatusFound)
 }
 
@@ -495,14 +495,14 @@ func (h *LoginHandler) GetOidcCallback(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		// create new user account
 		if !h.config.IsDev() && !h.config.Security.OidcAllowSignup {
-			routeutils.SetError(r, w, "registration is disabled on this server")
+			routeutils.SetError(r, w, "o cadastro está desativado neste servidor")
 			http.Redirect(w, r, fmt.Sprintf("%s/login", h.config.Server.BasePath), http.StatusFound)
 			return
 		}
 
 		signup := models.SignupFromOidcIdToken(idTokenPayload)
 		if !signup.IsValid() {
-			routeutils.SetError(r, w, "invalid parameters (invalid username?)")
+			routeutils.SetError(r, w, "parâmetros inválidos (usuário inválido?)")
 			http.Redirect(w, r, fmt.Sprintf("%s/login", h.config.Server.BasePath), http.StatusFound)
 			return
 		}
@@ -522,7 +522,7 @@ func (h *LoginHandler) GetOidcCallback(w http.ResponseWriter, r *http.Request) {
 		newUser, created, err := h.userSrvc.CreateOrGet(signup, false)
 		if err != nil || !created {
 			conf.Log().Request(r).Error("failed to create new user", "error", err, "provider", signup.OidcProvider, "username", signup.Username, "email", signup.Email)
-			routeutils.SetError(r, w, "failed to create new user (username or e-mail already existing?)")
+			routeutils.SetError(r, w, "falha ao criar usuário (usuário ou e-mail já existente?)")
 			http.Redirect(w, r, fmt.Sprintf("%s/login", h.config.Server.BasePath), http.StatusFound)
 			return
 		}
