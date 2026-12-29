@@ -56,3 +56,20 @@ func FmtWakatimeDuration(d time.Duration) string {
 	m := d / time.Minute
 	return fmt.Sprintf("%d hrs %d mins", h, m)
 }
+
+var ptBRDateReplacer = strings.NewReplacer(
+	"Mon", "Seg", "Tue", "Ter", "Wed", "Qua", "Thu", "Qui", "Fri", "Sex", "Sat", "Sáb", "Sun", "Dom",
+	"Feb", "Fev", "Apr", "Abr", "May", "Mai", "Aug", "Ago", "Sep", "Set", "Oct", "Out", "Dec", "Dez",
+)
+
+func FormatDateTimeHumanPTBR(date time.Time) string {
+	return ptBRDateReplacer.Replace(FormatDateTimeHuman(date))
+}
+
+func FmtWakatimeDurationPTBR(d time.Duration) string {
+	d = d.Round(time.Minute)
+	h := d / time.Hour
+	d -= h * time.Hour
+	m := d / time.Minute
+	return fmt.Sprintf("%d h %d min", h, m)
+}

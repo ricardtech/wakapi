@@ -1,3 +1,19 @@
+function translateChartKey(key) {
+    if (!key) return key
+    const lower = key.toLowerCase()
+    if (lower === 'unknown') return 'Desconhecido'
+    if (lower === 'ai coding') return 'Programação com IA'
+    if (lower === 'coding') return 'Programação'
+    if (lower === 'browsing') return 'Navegação'
+    if (lower === 'building') return 'Compilação'
+    if (lower === 'debugging') return 'Depuração'
+    if (lower === 'running tests') return 'Executando Testes'
+    if (lower === 'writing tests') return 'Escrevendo Testes'
+    if (lower === 'writing docs') return 'Documentação'
+    if (lower === 'code reviewing') return 'Revisão de Código'
+    return key
+}
+
 // dirty hack to vertically align legends across multiple charts
 // however, without monospace font, it's still not perfectly aligned
 // waiting for https://github.com/chartjs/Chart.js/discussions/9890
@@ -118,7 +134,7 @@ function draw(subselection) {
                 }],
                 labels: wakapiData.projects
                     .slice(0, Math.min(showTopN[0], wakapiData.projects.length))
-                    .map(p => p.key)
+                    .map(p => translateChartKey(p.key))
             },
             options: {
                 indexAxis: 'y',
@@ -173,7 +189,7 @@ function draw(subselection) {
                 }],
                 labels: wakapiData.operatingSystems
                     .slice(0, Math.min(showTopN[1], wakapiData.operatingSystems.length))
-                    .map(p => p.key)
+                    .map(p => translateChartKey(p.key))
             },
             options: {
                 plugins: {
@@ -210,7 +226,7 @@ function draw(subselection) {
                 }],
                 labels: wakapiData.editors
                     .slice(0, Math.min(showTopN[2], wakapiData.editors.length))
-                    .map(p => p.key)
+                    .map(p => translateChartKey(p.key))
             },
             options: {
                 plugins: {
@@ -247,7 +263,7 @@ function draw(subselection) {
                 }],
                 labels: wakapiData.languages
                     .slice(0, Math.min(showTopN[3], wakapiData.languages.length))
-                    .map(p => p.key)
+                    .map(p => translateChartKey(p.key))
             },
             options: {
                 plugins: {
@@ -287,7 +303,7 @@ function draw(subselection) {
                 }],
                 labels: wakapiData.machines
                     .slice(0, Math.min(showTopN[4], wakapiData.machines.length))
-                    .map(p => p.key)
+                    .map(p => translateChartKey(p.key))
             },
             options: {
                 plugins: {
@@ -324,7 +340,7 @@ function draw(subselection) {
                 }],
                 labels: wakapiData.labels
                     .slice(0, Math.min(showTopN[5], wakapiData.labels.length))
-                    .map(p => p.key)
+                    .map(p => translateChartKey(p.key))
             },
             options: {
                 plugins: {
@@ -360,7 +376,7 @@ function draw(subselection) {
                 }],
                 labels: wakapiData.branches
                     .slice(0, Math.min(showTopN[6], wakapiData.branches.length))
-                    .map(p => p.key)
+                    .map(p => translateChartKey(p.key))
             },
             options: {
                 indexAxis: 'y',
@@ -444,7 +460,7 @@ function draw(subselection) {
                 datasets: wakapiData.categories
                     .slice(0, Math.min(showTopN[8], wakapiData.categories.length))
                     .map((p, i) => ({
-                        label: p.key,
+                        label: translateChartKey(p.key),
                         data: [parseInt(p.total)],
                         backgroundColor: vibrantColors ? getRandomColor(p.key) : getColor(p.key, i % baseColors.length),
                         barPercentage: 1.0

@@ -24,11 +24,11 @@ func DefaultTemplateFuncs() template.FuncMap {
 	return template.FuncMap{
 		"json":           utils.Json,
 		"date":           helpers.FormatDateHuman,
-		"datetime":       helpers.FormatDateTimeHuman,
+		"datetime":       helpers.FormatDateTimeHumanPTBR,
 		"datetimetz":     helpers.FormatDateTimeHumanTZ,
 		"simpledate":     helpers.FormatDate,
 		"simpledatetime": helpers.FormatDateTime,
-		"duration":       helpers.FmtWakatimeDuration,
+		"duration":       helpers.FmtWakatimeDurationPTBR,
 		"floordate":      datetime.BeginOfDay,
 		"ceildate":       utils.CeilDate,
 		"title":          strings.Title,

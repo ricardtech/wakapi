@@ -87,16 +87,19 @@
                 <span class="font-semibold text-xl truncate" title="{{ .NumHeartbeats }}">{{ .NumHeartbeats }}</span>
             </div>
             <div class="flex flex-col w-full p-4 pt-2 rounded-md text-foreground bg-card leading-none border-2 border-accent">
-                <span class="text-xs text-muted font-semibold">Principal Projeto</span>
-                <span class="font-semibold text-xl truncate" title="{{ .MaxByToString 0 }}">{{ .MaxByToString 0 }}</span>
+                <span class="text-xs text-muted font-semibold">Projeto Principal</span>
+                {{ $topProj := .MaxByToString 0 }}{{ $topProjDisp := $topProj }}{{ if or (eq $topProj "Unknown") (eq $topProj "unknown") }}{{ $topProjDisp = "Desconhecido" }}{{ end }}
+                <span class="font-semibold text-xl truncate" title="{{ $topProjDisp }}">{{ $topProjDisp }}</span>
             </div>
             <div class="flex flex-col w-full p-4 pt-2 rounded-md text-foreground bg-card leading-none border-2 border-accent">
-                <span class="text-xs text-muted font-semibold">Principal Linguagem</span>
-                <span class="font-semibold text-xl truncate" title="{{ .MaxByToString 1 }}">{{ .MaxByToString 1 }}</span>
+                <span class="text-xs text-muted font-semibold">Linguagem Principal</span>
+                {{ $topLang := .MaxByToString 1 }}{{ $topLangDisp := $topLang }}{{ if or (eq $topLang "Unknown") (eq $topLang "unknown") }}{{ $topLangDisp = "Desconhecida" }}{{ end }}
+                <span class="font-semibold text-xl truncate" title="{{ $topLangDisp }}">{{ $topLangDisp }}</span>
             </div>
             <div class="flex flex-col w-full p-4 pt-2 rounded-md text-foreground bg-card leading-none border-2 border-accent">
-                <span class="text-xs text-muted font-semibold">Principal Editor</span>
-                <span class="font-semibold text-xl truncate" title="{{ .MaxByToString 2 }}">{{ .MaxByToString 2 }}</span>
+                <span class="text-xs text-muted font-semibold">Editor Principal</span>
+                {{ $topEditor := .MaxByToString 2 }}{{ $topEditorDisp := $topEditor }}{{ if or (eq $topEditor "Unknown") (eq $topEditor "unknown") }}{{ $topEditorDisp = "Desconhecido" }}{{ end }}
+                <span class="font-semibold text-xl truncate" title="{{ $topEditorDisp }}">{{ $topEditorDisp }}</span>
             </div>
             <div class="flex flex-col w-full p-4 pt-2 rounded-md text-foreground bg-card leading-none border-2 border-accent">
                 <span class="text-xs text-muted font-semibold">Proporção de IA</span>
