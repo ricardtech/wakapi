@@ -56,14 +56,22 @@ func NewActivityService(summaryService ISummaryService) *ActivityService {
 // GetChart generates an activity chart for a given user and the given time interval, similar to GitHub's contribution timeline. See https://github.com/muety/wakapi/issues/12.
 // Please note: currently, only yearly charts ("last_12_months") are supported. However, we could fairly easily restructure this to support dynamic intervals.
 func (s *ActivityService) GetChart(user *models.User, interval *models.IntervalKey, darkTheme, hideAttribution, skipCache bool) (string, error) {
-	cacheKey := fmt.Sprintf("chart_%s_%s_%v_%v", user.ID, (*interval)[0], darkTheme, hideAttribution)
+	return s.GetChartWithFilters(user, interval, nil, darkTheme, hideAttribution, skipCache)
+}
+
+func (s *ActivityService) GetChartWithFilters(user *models.User, interval *models.IntervalKey, filters *models.Filters, darkTheme, hideAttribution, skipCache bool) (string, error) {
+	filterHash := ""
+	if filters != nil {
+		filterHash = filters.Hash()
+	}
+	cacheKey := fmt.Sprintf("chart_%s_%s_%s_%v_%v", user.ID, (*interval)[0], filterHash, darkTheme, hideAttribution)
 	if item := s.cache.Get(cacheKey); item != nil && !skipCache {
 		return item.Value(), nil
 	}
 
 	switch interval {
 	case models.IntervalPast12Months:
-		chart, err := s.getChartPastYear(user, darkTheme, hideAttribution)
+		chart, err := s.getChartPastYear(user, filters, darkTheme, hideAttribution)
 		if err == nil {
 			s.cache.Set(cacheKey, chart, ttlcache.DefaultTTL) // TODO: cache compressed?
 		}
@@ -73,7 +81,7 @@ func (s *ActivityService) GetChart(user *models.User, interval *models.IntervalK
 	}
 }
 
-func (s *ActivityService) getChartPastYear(user *models.User, darkTheme, hideAttribution bool) (string, error) {
+func (s *ActivityService) getChartPastYear(user *models.User, filters *models.Filters, darkTheme, hideAttribution bool) (string, error) {
 	err, from, to := helpers.ResolveIntervalTZ(models.IntervalPast12Months, user.TZ(), user.StartOfWeekDay())
 	// TODO: I am not sure if we have to handle startOfWeekDay here, but it seems like we do not need to.
 	from = datetime.BeginOfWeek(from, time.Monday)
@@ -93,7 +101,7 @@ func (s *ActivityService) getChartPastYear(user *models.User, darkTheme, hideAtt
 		interval := interval
 
 		wp.Submit(func() {
-			summary, err := s.summaryService.Retrieve(interval[0], interval[1], user, nil, nil)
+			summary, err := s.summaryService.Retrieve(interval[0], interval[1], user, filters, nil)
 			if err != nil {
 				config.Log().Warn("failed to retrieve summary for activity chart", "userID", user.ID, "from", from, "to", to)
 				summary = models.NewEmptySummary()

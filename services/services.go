@@ -132,6 +132,7 @@ type ISummaryService interface {
 
 type IActivityService interface {
 	GetChart(*models.User, *models.IntervalKey, bool, bool, bool) (string, error)
+	GetChartWithFilters(*models.User, *models.IntervalKey, *models.Filters, bool, bool, bool) (string, error)
 }
 
 type IReportService interface {

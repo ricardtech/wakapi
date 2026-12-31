@@ -72,8 +72,10 @@ func (h *ActivityApiHandler) GetActivityChart(w http.ResponseWriter, r *http.Req
 
 	paramDark := r.URL.Query().Has("dark") && r.URL.Query().Get("dark") != "false"
 	paramNoAttr := r.URL.Query().Has("noattr") && r.URL.Query().Get("noattr") != "false" // no attribution (no wakapi logo in bottom left corner)
+	noCache := r.URL.Query().Has("nocache") || utils.IsNoCache(r, 6*time.Hour)
+	filters := helpers.ParseSummaryFilters(r)
 
-	chart, err := h.activityService.GetChart(requestedUser, models.IntervalPast12Months, paramDark, paramNoAttr, utils.IsNoCache(r, 6*time.Hour))
+	chart, err := h.activityService.GetChartWithFilters(requestedUser, models.IntervalPast12Months, filters, paramDark, paramNoAttr, noCache)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		conf.Log().Request(r).Error("failed to get activity chart for user", "userID", requestedUser.ID, "error", err)
@@ -81,7 +83,11 @@ func (h *ActivityApiHandler) GetActivityChart(w http.ResponseWriter, r *http.Req
 	}
 
 	w.Header().Set("Content-Type", "image/svg+xml")
-	w.Header().Set("Cache-Control", "max-age=21600") // 6 hours
+	if noCache {
+		w.Header().Set("Cache-Control", "no-cache, no-store, must-revalidate")
+	} else {
+		w.Header().Set("Cache-Control", "max-age=21600") // 6 hours
+	}
 	w.WriteHeader(http.StatusOK)
 	w.Write([]byte(chart))
 }

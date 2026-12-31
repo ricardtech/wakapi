@@ -8,7 +8,17 @@ PetiteVue.createApp({
         return null
     },
     mounted({userId}) {
-        fetch(`api/activity/chart/${userId}.svg?dark&noattr&lang=pt-br`, { cache: 'no-cache' })
+        const srcParams = new URLSearchParams(window.location.search)
+        const chartParams = new URLSearchParams({
+            dark: '',
+            noattr: '',
+            lang: 'pt-br',
+            nocache: '1',
+        })
+        for (const key of ['project', 'language', 'machine', 'label', 'category']) {
+            if (srcParams.has(key)) chartParams.set(key, srcParams.get(key))
+        }
+        fetch(`api/activity/chart/${userId}.svg?${chartParams.toString()}`, { cache: 'no-cache' })
             .then(res => res.text())
             .then(data => this.activityChartSvg = data)
     }
