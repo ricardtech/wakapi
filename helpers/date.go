@@ -62,6 +62,10 @@ var ptBRDateReplacer = strings.NewReplacer(
 	"Feb", "Fev", "Apr", "Abr", "May", "Mai", "Aug", "Ago", "Sep", "Set", "Oct", "Out", "Dec", "Dez",
 )
 
+func FormatDateHumanPTBR(date time.Time) string {
+	return ptBRDateReplacer.Replace(FormatDateHuman(date))
+}
+
 func FormatDateTimeHumanPTBR(date time.Time) string {
 	return ptBRDateReplacer.Replace(FormatDateTimeHuman(date))
 }
