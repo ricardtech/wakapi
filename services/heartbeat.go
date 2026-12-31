@@ -141,7 +141,15 @@ func (srv *HeartbeatService) InsertBatch(heartbeats []*models.Heartbeat) error {
 	}
 
 	normalizedHeartbeats, anchors := srv.normalizeAIHeartbeats(filteredHeartbeats)
+	reconciledProjects := make(map[string]bool)
 	for _, hb := range normalizedHeartbeats {
+		if hb.Project != "" && hb.Project != models.UnknownSummaryKey {
+			key := hb.UserID + "\x00" + hb.Project
+			if !reconciledProjects[key] {
+				srv.reconcileProjectCasing(hb.UserID, hb.Project)
+				reconciledProjects[key] = true
+			}
+		}
 		srv.updateEntityUserCacheByHeartbeat(hb)
 	}
 
@@ -931,4 +939,36 @@ func isSingleProjectFilter(columnMap map[string][]string) (string, bool) {
 func cloneHeartbeat(heartbeat *models.Heartbeat) *models.Heartbeat {
 	clone := *heartbeat
 	return &clone
+}
+
+// reconcileProjectCasing automatically renames an existing project when only its casing changed locally
+// (e.g. "wakapi" -> "Wakapi") so the dashboard updates instead of creating a duplicate project.
+func (srv *HeartbeatService) reconcileProjectCasing(userId, newName string) {
+	projects, err := srv.GetEntitySetByUser(models.SummaryProject, userId)
+	if err != nil {
+		return
+	}
+	for _, p := range projects {
+		if p == newName {
+			return
+		}
+	}
+	for _, oldName := range projects {
+		if strings.EqualFold(oldName, newName) && oldName != newName {
+			if err := srv.repository.RenameProject(userId, oldName, newName); err != nil {
+				slog.Warn("failed to auto-rename project casing", "userID", userId, "old", oldName, "new", newName, "error", err)
+				return
+			}
+			slog.Info("auto-renamed project casing", "userID", userId, "old", oldName, "new", newName)
+			cacheKey := srv.getEntityUserCacheKey(models.SummaryProject, userId)
+			if item := srv.cache.Get(cacheKey); item != nil {
+				srv.cacheLock.Lock()
+				set := item.Value().(datastructure.Set[string])
+				set.Delete(oldName)
+				set.Add(newName)
+				srv.cacheLock.Unlock()
+			}
+			return
+		}
+	}
 }

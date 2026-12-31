@@ -400,3 +400,30 @@ func (r *HeartbeatRepository) queryAddTimeSorting(q *gorm.DB, desc bool) *gorm.D
 	order := condition.Ternary(desc, "desc", "asc")
 	return q.Order("time " + order)
 }
+
+// RenameProject updates an existing project's name across heartbeats, durations, and summary items
+// (e.g. when a local project directory changes casing).
+func (r *HeartbeatRepository) RenameProject(userId, oldName, newName string) error {
+	if oldName == "" || newName == "" || oldName == newName {
+		return nil
+	}
+	return r.db.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Model(&models.Heartbeat{}).
+			Where("user_id = ? AND project = ?", userId, oldName).
+			Update("project", newName).Error; err != nil {
+			return err
+		}
+		if err := tx.Model(&models.Duration{}).
+			Where("user_id = ? AND project = ?", userId, oldName).
+			Update("project", newName).Error; err != nil {
+			return err
+		}
+		if err := tx.Exec(
+			"UPDATE summary_items SET key = ? WHERE type = ? AND key = ? AND summary_id IN (SELECT id FROM summaries WHERE user_id = ?)",
+			newName, models.SummaryProject, oldName, userId,
+		).Error; err != nil {
+			return err
+		}
+		return nil
+	})
+}

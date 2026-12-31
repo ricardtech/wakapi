@@ -190,3 +190,7 @@ func (m *HeartbeatRepositoryMock) GetUserAgentsByUser(user *models.User) ([]*mod
 	}
 	return nil, args.Error(1)
 }
+
+func (m *HeartbeatRepositoryMock) RenameProject(userId, oldName, newName string) error {
+	return nil
+}
