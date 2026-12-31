@@ -158,40 +158,8 @@
                 </div>
             </div>
 
-            <!-- Languages -->
-            <div class="row-span-1 col-span-1 p-4 px-6 pb-10 bg-card text-foreground rounded-md shadow flex flex-col w-full no-break" id="language-container" style="max-height: 300px">
-                <div class="flex justify-between">
-                    <span class="font-semibold text-lg w-1/2 flex-1 whitespace-nowrap">Linguagens</span>
-                    <div class="flex justify-end flex-1 text-xs items-center">
-                        <span class="mr-1">Top </span>
-                        <input type="number" min="1" id="language-top-picker" data-entity="3" class="top-picker bg-focused rounded-md text-center w-12" value="10">
-                        <span class="ml-1">de&nbsp;&nbsp;<span class="num-total-items" data-entity="3"></span></span>
-                    </div>
-                </div>
-                <canvas id="chart-language" class="mt-4"></canvas>
-                <div class="hidden placeholder-container flex items-center justify-center h-full flex-col">
-                    <span class="text-md font-semibold text-muted mt-4">Sem dados</span>
-                </div>
-            </div>
-
-            <!-- Editors -->
-            <div class="row-span-1 col-span-1 p-4 px-6 pb-10 bg-card text-foreground rounded-md shadow flex flex-col w-full no-break" id="editor-container" style="max-height: 300px">
-                <div class="flex justify-between">
-                    <span class="font-semibold text-lg w-1/2 flex-1 whitespace-nowrap">Editores</span>
-                    <div class="flex justify-end flex-1 text-xs items-center">
-                        <span class="mr-1">Top </span>
-                        <input type="number" min="1" id="editor-top-picker" data-entity="2" class="top-picker bg-focused rounded-md text-center w-12" value="10">
-                        <span class="ml-1">de&nbsp;&nbsp;<span class="num-total-items" data-entity="2"></span></span>
-                    </div>
-                </div>
-                <canvas id="chart-editor" class="mt-4"></canvas>
-                <div class="hidden placeholder-container flex items-center justify-center h-full flex-col">
-                    <span class="text-md font-semibold text-muted mt-4">Sem dados</span>
-                </div>
-            </div>
-
-            <!-- OS -->
-            <div class="{{ if .IsProjectDetails }} hidden {{ end }} md:col-span-2 md:row-span-2 w-full no-break">
+            <!-- OS (compact 1-col) -->
+            <div class="{{ if .IsProjectDetails }} hidden {{ end }} row-span-1 col-span-1 w-full no-break">
                 <div class="p-4 px-6 pb-10 bg-card text-foreground rounded-md shadow flex flex-col w-full" id="os-container" style="max-height: 300px">
                     <div class="flex justify-between">
                         <div>
@@ -211,8 +179,8 @@
                 </div>
             </div>
 
-            <!-- Machines -->
-            <div class="hidden md:col-span-2 md:row-span-2 w-full no-break">
+            <!-- Machines (compact 1-col) -->
+            <div class="hidden row-span-1 col-span-1 w-full no-break">
                 <div class="p-4 px-6 pb-10 bg-card text-foreground rounded-md shadow flex flex-col w-full" id="machine-container" style="max-height: 300px">
                     <div class="flex justify-between">
                         <div>
@@ -229,6 +197,38 @@
                     <div class="hidden placeholder-container flex items-center justify-center h-full flex-col">
                         <span class="text-md font-semibold text-muted mt-4">Sem dados</span>
                     </div>
+                </div>
+            </div>
+
+            <!-- Editors -->
+            <div class="row-span-1 col-span-1 p-4 px-6 pb-10 bg-card text-foreground rounded-md shadow flex flex-col w-full no-break" id="editor-container" style="max-height: 300px">
+                <div class="flex justify-between">
+                    <span class="font-semibold text-lg w-1/2 flex-1 whitespace-nowrap">Editores</span>
+                    <div class="flex justify-end flex-1 text-xs items-center">
+                        <span class="mr-1">Top </span>
+                        <input type="number" min="1" id="editor-top-picker" data-entity="2" class="top-picker bg-focused rounded-md text-center w-12" value="10">
+                        <span class="ml-1">de&nbsp;&nbsp;<span class="num-total-items" data-entity="2"></span></span>
+                    </div>
+                </div>
+                <canvas id="chart-editor" class="mt-4"></canvas>
+                <div class="hidden placeholder-container flex items-center justify-center h-full flex-col">
+                    <span class="text-md font-semibold text-muted mt-4">Sem dados</span>
+                </div>
+            </div>
+
+            <!-- Languages (wide 2-col horizontal bars) -->
+            <div class="row-span-1 col-span-1 md:col-span-2 md:row-span-2 p-4 px-6 pb-10 bg-card text-foreground rounded-md shadow flex flex-col w-full no-break" id="language-container" style="max-height: 608px">
+                <div class="flex justify-between">
+                    <span class="font-semibold text-lg w-1/2 flex-1 whitespace-nowrap">Linguagens</span>
+                    <div class="flex justify-end flex-1 text-xs items-center">
+                        <span class="mr-1">Top </span>
+                        <input type="number" min="1" id="language-top-picker" data-entity="3" class="top-picker bg-focused rounded-md text-center w-12" value="30">
+                        <span class="ml-1">de&nbsp;&nbsp;<span class="num-total-items" data-entity="3"></span></span>
+                    </div>
+                </div>
+                <canvas id="chart-language" class="mt-2"></canvas>
+                <div class="hidden placeholder-container flex items-center justify-center h-full flex-col">
+                    <span class="text-md font-semibold text-muted mt-4">Sem dados</span>
                 </div>
             </div>
 
