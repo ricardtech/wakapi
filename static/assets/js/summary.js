@@ -245,7 +245,7 @@ function draw(subselection) {
 
     let languageChart = languagesCanvas && !languagesCanvas.classList.contains('hidden') && shouldUpdate(3)
         ? new Chart(languagesCanvas.getContext('2d'), {
-            type: 'bar',
+            type: 'pie',
             data: {
                 datasets: [{
                     data: wakapiData.languages
@@ -266,35 +266,19 @@ function draw(subselection) {
                     .map(p => translateChartKey(p.key))
             },
             options: {
-                indexAxis: 'y',
-                scales: {
-                    xAxes: {
+                plugins: {
+                    tooltip: getTooltipOptions('languages'),
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            filter: filterLegendItem
+                        },
                         title: {
                             display: true,
-                            text: 'Duração (hh:mm:ss)',
-                        },
-                        ticks: {
-                            callback: (label) => label.toString().toHHMMSS(),
                         }
-                    }
-                },
-                plugins: {
-                    legend: {
-                        display: false,
                     },
-                    tooltip: getTooltipOptions('languages'),
                 },
                 maintainAspectRatio: false,
-                onClick: (event, data) => {
-                    if (!data || !data.length) return
-                    const url = new URL(window.location.href)
-                    const name = wakapiData.languages[data[0].index].key
-                    url.searchParams.set('language', name)
-                    window.location.href = url.href
-                },
-                onHover: (event, elem) => {
-                    event.native.target.style.cursor = elem[0] ? 'pointer' : 'default'
-                },
             }
         })
         : null
