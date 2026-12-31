@@ -99,7 +99,7 @@ function draw(subselection) {
                     return ` ${d[1]}: ${d[0].toString().toHHMMSS()}`
                 },
                 title: () => 'Tempo Total',
-                footer: () => key === 'projects' ? 'Click for details' : null
+                footer: () => key === 'projects' ? 'Clique para detalhes' : null
             }
         }
     }
