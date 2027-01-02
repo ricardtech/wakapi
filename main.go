@@ -345,6 +345,11 @@ func main() {
 
 	router.Get("/contribute.json", staticFileServer.ServeHTTP)
 	router.Get("/assets/*", assetsFileServer.ServeHTTP)
+	router.Get("/sw.js", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/javascript")
+		w.Header().Set("Service-Worker-Allowed", "/")
+		w.Write([]byte("self.addEventListener('install', () => self.skipWaiting());\nself.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));\nself.addEventListener('fetch', (e) => e.respondWith(fetch(e.request)));\n"))
+	})
 	router.Get("/swagger-ui", http.RedirectHandler("swagger-ui/", http.StatusMovedPermanently).ServeHTTP) // https://github.com/swaggo/http-swagger/issues/44
 	router.Get("/swagger-ui/*", httpSwagger.WrapHandler)
 
