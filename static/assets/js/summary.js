@@ -60,8 +60,8 @@ let charts = []
 let showTopN = []
 
 Chart.defaults.font.family = 'Source Sans 3, Roboto, Helvetica Neue, Arial, sens-serif'
-Chart.defaults.font.size = 14
-Chart.defaults.plugins.legend.labels.font = { size: 14 }
+Chart.defaults.font.size = 15
+Chart.defaults.plugins.legend.labels.font = { size: 15 }
 Chart.defaults.plugins.tooltip.titleFont = { size: 14 }
 Chart.defaults.plugins.tooltip.bodyFont = { size: 14 }
 
