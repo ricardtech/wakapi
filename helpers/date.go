@@ -66,6 +66,12 @@ func FormatDateHumanPTBR(date time.Time) string {
 	return ptBRDateReplacer.Replace(FormatDateHuman(date))
 }
 
+var brtZone = time.FixedZone("-03:00", -3*3600)
+
+func FormatDateTimeHumanTZPTBR(date time.Time) string {
+	return ptBRDateReplacer.Replace(date.In(brtZone).Format(config.Get().App.DateTimeFormat)) + " (-03:00)"
+}
+
 func FormatDateTimeHumanPTBR(date time.Time) string {
 	return ptBRDateReplacer.Replace(FormatDateTimeHuman(date))
 }

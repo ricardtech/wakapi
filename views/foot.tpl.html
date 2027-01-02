@@ -3,3 +3,11 @@
 <script src="assets/vendor/chart.min.js"></script>
 <script src="assets/js/icons.dist.js?v={{ getCacheBuster }}"></script>
 <script src="assets/js/base.js?v={{ getCacheBuster }}"></script>
+
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+}
+</script>

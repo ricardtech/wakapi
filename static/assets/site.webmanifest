@@ -1,7 +1,10 @@
 {
+  "id": "/",
   "name": "Wakapi",
   "short_name": "Wakapi",
-  "description": "Wakapi is an open-source tool that helps you keep track of the time you have spent coding on different projects in different programming languages and more. Ideal for statistics freaks and anyone else.",
+  "description": "Wakapi é uma ferramenta de código aberto que ajuda você a acompanhar o tempo gasto programando em diferentes projetos, linguagens de programação e muito mais.",
+  "start_url": "/summary",
+  "scope": "/",
   "icons": [
     {
       "src": "images/icon-192x192.png",

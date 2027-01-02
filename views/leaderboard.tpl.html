@@ -23,7 +23,7 @@
         <div class="flex items-center justify-start" style="margin-bottom: 0.5rem">
             <h1 class="h1 inline-block">Classificação</h1>
             {{ if .IntervalLabel }}
-            <span class="text-muted text-xl inline-block ml-1">&nbsp;({{ .IntervalLabel }})</span>
+            <span class="text-muted text-xl inline-block ml-1">&nbsp;({{ .IntervalLabel | translateInterval }})</span>
             {{ end }}
         </div>
 
