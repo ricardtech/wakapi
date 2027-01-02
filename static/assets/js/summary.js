@@ -52,7 +52,7 @@ topNPickers.sort(((a, b) => parseInt(a.attributes['data-entity'].value) - parseI
 topNPickers.forEach(e => {
     const idx = parseInt(e.attributes['data-entity'].value)
     e.max = data[idx].length
-    e.value = e.id === 'language-top-picker' ? e.max : Math.min(e.max, 9)
+    e.value = (e.id === 'language-top-picker' || e.id === 'project-top-picker') ? e.max : Math.min(e.max, 9)
 })
 
 let charts = []
