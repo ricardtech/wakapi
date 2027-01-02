@@ -2,6 +2,7 @@ function translateChartKey(key) {
     if (!key) return key
     const lower = key.toLowerCase()
     if (lower === 'unknown') return 'Desconhecido'
+    if (lower === 'tsx') return 'TypeScript + JSX'
     if (lower === 'ai coding') return 'Programação com IA'
     if (lower === 'coding') return 'Programação'
     if (lower === 'browsing') return 'Navegação'
@@ -59,6 +60,10 @@ let charts = []
 let showTopN = []
 
 Chart.defaults.font.family = 'Source Sans 3, Roboto, Helvetica Neue, Arial, sens-serif'
+Chart.defaults.font.size = 14
+Chart.defaults.plugins.legend.labels.font = { size: 13 }
+Chart.defaults.plugins.tooltip.titleFont = { size: 14 }
+Chart.defaults.plugins.tooltip.bodyFont = { size: 14 }
 
 String.prototype.toHHMMSS = function () {
     const sec_num = parseInt(this, 10)
